@@ -35,7 +35,7 @@ enum SoftEtherError: LocalizedError, Equatable {
             }
             return .network("证书不受信任。SoftEther 默认使用自签名证书，请在连接配置里打开「允许自签名证书」。")
         case .timedOut:
-            return .network("连接超时")
+            return .network("连接超时。腾讯云等安全组经常只放行 5555/1194，443 和 992 从外网会一直卡住。请改用端口 5555，并打开「允许自签名证书」。")
         case .cannotFindHost:
             return .network("找不到主机")
         case .cannotConnectToHost:
@@ -63,9 +63,11 @@ final class JSONRPCClient {
         self.password = password
         self.trustDelegate = TLSTrustDelegate(allowInsecure: allowInsecureTLS)
         let config = URLSessionConfiguration.ephemeral
-        config.timeoutIntervalForRequest = 20
-        config.timeoutIntervalForResource = 30
+        config.timeoutIntervalForRequest = 15
+        config.timeoutIntervalForResource = 20
         config.waitsForConnectivity = false
+        config.httpShouldUsePipelining = false
+        config.tlsMinimumSupportedProtocolVersion = .TLSv12
         self.session = URLSession(configuration: config, delegate: trustDelegate, delegateQueue: nil)
     }
 
@@ -89,6 +91,8 @@ final class JSONRPCClient {
             request.setValue(hub, forHTTPHeaderField: "X-VPNADMIN-HUBNAME")
         }
         request.setValue(password, forHTTPHeaderField: "X-VPNADMIN-PASSWORD")
+        let basic = Data("administrator:\(password)".utf8).base64EncodedString()
+        request.setValue("Basic \(basic)", forHTTPHeaderField: "Authorization")
         request.httpBody = data
 
         let responseData: Data

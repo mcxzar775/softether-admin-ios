@@ -21,7 +21,7 @@ struct ServerProfile: Identifiable, Codable, Equatable, Hashable {
             id: UUID().uuidString,
             name: "",
             host: "",
-            port: 443,
+            port: 5555,
             useTLS: true,
             allowInsecureTLS: true,
             hubName: "",

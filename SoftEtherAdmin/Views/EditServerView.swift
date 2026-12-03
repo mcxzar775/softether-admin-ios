@@ -47,7 +47,7 @@ struct EditServerView: View {
                     }
                 }
                 Section {
-                    Text("入口是 `https://主机:端口/api/`。需要 SoftEther VPN Server 2019 年 6 月之后的版本，且未关闭 JSON-RPC。默认证书是自签名的，一般需要打开「允许自签名证书」。")
+                    Text("入口是 `https://主机:端口/api/`。云服务器请优先填 5555，不要用 443：很多安全组没放行 443，App 会显示连接超时。需要 SoftEther 2019 年 6 月之后的版本，并打开「允许自签名证书」。")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
