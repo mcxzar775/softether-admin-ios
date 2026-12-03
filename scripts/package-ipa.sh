@@ -36,10 +36,11 @@ if command -v codesign >/dev/null 2>&1; then
   codesign --remove-signature "${APP}" >/dev/null 2>&1 || true
 fi
 
+mkdir -p "${OUT_DIR}"
+OUT_DIR="$(cd "${OUT_DIR}" && pwd)"
 STAGE="$(mktemp -d)"
 mkdir -p "${STAGE}/Payload"
 cp -R "${APP}" "${STAGE}/Payload/"
-mkdir -p "${OUT_DIR}"
 IPA="${OUT_DIR}/SE-Admin-unsigned.ipa"
 rm -f "${IPA}"
 (
