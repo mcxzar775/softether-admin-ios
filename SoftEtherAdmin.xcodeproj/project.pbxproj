@@ -1,0 +1,491 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5A9EA85D52FB36E5ED26BEA4 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37F2A2BB500D290525BA5A5 /* AppState.swift */; };
+		050240E47D368810673E8176 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C85C9D31B3AD96BA8A9F49 /* Formatters.swift */; };
+		5FF1CF188C41D7E07A03023A /* DomainModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9ECDB96164AD32FE5BD80FF /* DomainModels.swift */; };
+		31EB66E4384D6956064FAFB2 /* JSONObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 973E97D184CA0899221B35FA /* JSONObject.swift */; };
+		98B8F4ABBA2AEBEC0387465E /* ServerProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264290A27C628E4A68BB878A /* ServerProfile.swift */; };
+		494F35EEE719590C206684BE /* JSONRPCClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCFB3C2F274E0C854AE6AA46 /* JSONRPCClient.swift */; };
+		B2B6DE1001506AC26DA32684 /* SoftEtherClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A7F5AEA79CDB33FF348CC3 /* SoftEtherClient.swift */; };
+		F39A9F10A53A92BEF24BDBBE /* TLSTrust.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC9B147E2BF88C2D473C9B4 /* TLSTrust.swift */; };
+		CF433050FF325D81787B1F90 /* SoftEtherAdminApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0880C745CE57BD4F07C9D2 /* SoftEtherAdminApp.swift */; };
+		5F3B4EDE968EE661E755A0B7 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5AA1220C7431740E593EDD9 /* KeychainStore.swift */; };
+		8D99DAF299078BEFC0F90915 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B92DEFBEC17678B7C9A3FB5 /* ProfileStore.swift */; };
+		4BE59176B740A4F967914196 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0BA114636FFEC52349451D5 /* Theme.swift */; };
+		084A786368550B8C01027AF7 /* CreateHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8742FCEA2F24E91DAD48DF7A /* CreateHubView.swift */; };
+		2F53F4E797DC9D4333AF32F0 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74289F5DA2F1D55F7D97876F /* DashboardView.swift */; };
+		BC766635BE6EC03F7B1585FD /* EditServerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B077B0214EFFD46213C612 /* EditServerView.swift */; };
+		52BFF9BE509BD971F739C724 /* EditUserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F3C52474DC9364E05304EC /* EditUserView.swift */; };
+		B2D30DEBB0733C0EC44C3222 /* HubDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8553B24298A0B7DC110A2F /* HubDetailView.swift */; };
+		8F7C34885EF1EAEE42DF8C40 /* HubListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCA5487791A005306910030B /* HubListView.swift */; };
+		8E7FE681653232084178DADF /* ListenerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884923FC3C115969864EB4E6 /* ListenerListView.swift */; };
+		60CA62668E0313A7351C5C99 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC40236507DD7F4B217D5A32 /* RootView.swift */; };
+		BF82096BB492E5E8C9281E07 /* SecureNATView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8540A7BDBADFCAE6C935A7C5 /* SecureNATView.swift */; };
+		DE801776C11DD7FC618DCD83 /* ServerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27517867AFF9509AD5837911 /* ServerListView.swift */; };
+		0F91CE05DDB8F000F7A539E1 /* ServerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A93A6246D23A6074C48A153 /* ServerSettingsView.swift */; };
+		32C822A7D16F60016CA8CA81 /* SessionListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 411DE30E29AE6C221280B00E /* SessionListView.swift */; };
+		6C68E7A4BA3F79598F263B9B /* UserListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86D7F3EDC3801FC272D8FBDA /* UserListView.swift */; };
+		91B7ECA3162F546910148F92 /* JSONObjectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AAEA66EC01AE1171F78B891 /* JSONObjectTests.swift */; };
+		D104D11189389958E0E9F8CD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9C60EC283D2697F9F2F1222A /* Assets.xcassets */; };
+		C10B83AF69EED8BC176972D4 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 280974E04EF38EE777A7B77A /* Security.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		53F511E3872C09ACE96AEB40 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F01C2E624E08A72BC055B46F;
+			remoteInfo = SoftEtherAdmin;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		C37F2A2BB500D290525BA5A5 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		84C85C9D31B3AD96BA8A9F49 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		C9ECDB96164AD32FE5BD80FF /* DomainModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainModels.swift; sourceTree = "<group>"; };
+		973E97D184CA0899221B35FA /* JSONObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONObject.swift; sourceTree = "<group>"; };
+		264290A27C628E4A68BB878A /* ServerProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfile.swift; sourceTree = "<group>"; };
+		CCFB3C2F274E0C854AE6AA46 /* JSONRPCClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONRPCClient.swift; sourceTree = "<group>"; };
+		37A7F5AEA79CDB33FF348CC3 /* SoftEtherClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftEtherClient.swift; sourceTree = "<group>"; };
+		CCC9B147E2BF88C2D473C9B4 /* TLSTrust.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TLSTrust.swift; sourceTree = "<group>"; };
+		8E0880C745CE57BD4F07C9D2 /* SoftEtherAdminApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftEtherAdminApp.swift; sourceTree = "<group>"; };
+		D5AA1220C7431740E593EDD9 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		7B92DEFBEC17678B7C9A3FB5 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		E0BA114636FFEC52349451D5 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		8742FCEA2F24E91DAD48DF7A /* CreateHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateHubView.swift; sourceTree = "<group>"; };
+		74289F5DA2F1D55F7D97876F /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		78B077B0214EFFD46213C612 /* EditServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditServerView.swift; sourceTree = "<group>"; };
+		87F3C52474DC9364E05304EC /* EditUserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditUserView.swift; sourceTree = "<group>"; };
+		4B8553B24298A0B7DC110A2F /* HubDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubDetailView.swift; sourceTree = "<group>"; };
+		BCA5487791A005306910030B /* HubListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubListView.swift; sourceTree = "<group>"; };
+		884923FC3C115969864EB4E6 /* ListenerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenerListView.swift; sourceTree = "<group>"; };
+		EC40236507DD7F4B217D5A32 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		8540A7BDBADFCAE6C935A7C5 /* SecureNATView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureNATView.swift; sourceTree = "<group>"; };
+		27517867AFF9509AD5837911 /* ServerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerListView.swift; sourceTree = "<group>"; };
+		7A93A6246D23A6074C48A153 /* ServerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettingsView.swift; sourceTree = "<group>"; };
+		411DE30E29AE6C221280B00E /* SessionListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionListView.swift; sourceTree = "<group>"; };
+		86D7F3EDC3801FC272D8FBDA /* UserListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserListView.swift; sourceTree = "<group>"; };
+		2AAEA66EC01AE1171F78B891 /* JSONObjectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONObjectTests.swift; sourceTree = "<group>"; };
+		9C60EC283D2697F9F2F1222A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F19D0420CD8F58529B9A7DD2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		996AD237BC284D463E664FFE /* SoftEtherAdmin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SoftEtherAdmin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD5FEB36355BB38F98691943 /* SoftEtherAdminTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SoftEtherAdminTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		280974E04EF38EE777A7B77A /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0F87A878AEB94E823836E22B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10B83AF69EED8BC176972D4 /* Security.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79A4D45905684BD40D53A6E7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		71DC27D9F8E3B109C877BFC4 = {
+			isa = PBXGroup;
+			children = (
+				42006AB264CF2AB66A8087C0 /* SoftEtherAdmin */,
+				D6C849779C92E025F6502698 /* Tests */,
+				113236722DEE1DC96F378B9D /* Products */,
+				280974E04EF38EE777A7B77A /* Security.framework */,
+			);
+			sourceTree = "<group>";
+		};
+		42006AB264CF2AB66A8087C0 /* SoftEtherAdmin */ = {
+			isa = PBXGroup;
+			children = (
+				C735CC2350356C2AD94B2FEE /* Models */,
+				B1BDAF4685435DE2BD9CC37D /* Networking */,
+				046ED83CF15DE561BD6AD0EA /* Storage */,
+				44565F8D9FADF729F181CDF0 /* Views */,
+				C37F2A2BB500D290525BA5A5 /* AppState.swift */,
+				84C85C9D31B3AD96BA8A9F49 /* Formatters.swift */,
+				8E0880C745CE57BD4F07C9D2 /* SoftEtherAdminApp.swift */,
+				E0BA114636FFEC52349451D5 /* Theme.swift */,
+				9C60EC283D2697F9F2F1222A /* Assets.xcassets */,
+				F19D0420CD8F58529B9A7DD2 /* Info.plist */,
+			);
+			path = SoftEtherAdmin;
+			sourceTree = "<group>";
+		};
+		C735CC2350356C2AD94B2FEE /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C9ECDB96164AD32FE5BD80FF /* DomainModels.swift */,
+				973E97D184CA0899221B35FA /* JSONObject.swift */,
+				264290A27C628E4A68BB878A /* ServerProfile.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B1BDAF4685435DE2BD9CC37D /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				CCFB3C2F274E0C854AE6AA46 /* JSONRPCClient.swift */,
+				37A7F5AEA79CDB33FF348CC3 /* SoftEtherClient.swift */,
+				CCC9B147E2BF88C2D473C9B4 /* TLSTrust.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		046ED83CF15DE561BD6AD0EA /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				D5AA1220C7431740E593EDD9 /* KeychainStore.swift */,
+				7B92DEFBEC17678B7C9A3FB5 /* ProfileStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		44565F8D9FADF729F181CDF0 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8742FCEA2F24E91DAD48DF7A /* CreateHubView.swift */,
+				74289F5DA2F1D55F7D97876F /* DashboardView.swift */,
+				78B077B0214EFFD46213C612 /* EditServerView.swift */,
+				87F3C52474DC9364E05304EC /* EditUserView.swift */,
+				4B8553B24298A0B7DC110A2F /* HubDetailView.swift */,
+				BCA5487791A005306910030B /* HubListView.swift */,
+				884923FC3C115969864EB4E6 /* ListenerListView.swift */,
+				EC40236507DD7F4B217D5A32 /* RootView.swift */,
+				8540A7BDBADFCAE6C935A7C5 /* SecureNATView.swift */,
+				27517867AFF9509AD5837911 /* ServerListView.swift */,
+				7A93A6246D23A6074C48A153 /* ServerSettingsView.swift */,
+				411DE30E29AE6C221280B00E /* SessionListView.swift */,
+				86D7F3EDC3801FC272D8FBDA /* UserListView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		D6C849779C92E025F6502698 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				2AAEA66EC01AE1171F78B891 /* JSONObjectTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		113236722DEE1DC96F378B9D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				996AD237BC284D463E664FFE /* SoftEtherAdmin.app */,
+				BD5FEB36355BB38F98691943 /* SoftEtherAdminTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F01C2E624E08A72BC055B46F /* SoftEtherAdmin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B40DC53217EEB3A82E023F66 /* Build configuration list for PBXNativeTarget "SoftEtherAdmin" */;
+			buildPhases = (
+				6B366E3A6159DC0A46CE6169 /* Sources */,
+				0F87A878AEB94E823836E22B /* Frameworks */,
+				34E903FB6EA77173817200D0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SoftEtherAdmin;
+			productName = SoftEtherAdmin;
+			productReference = 996AD237BC284D463E664FFE /* SoftEtherAdmin.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C706FA839F4C1F2316B35783 /* SoftEtherAdminTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAFD3E260FD20283A7C08F62 /* Build configuration list for PBXNativeTarget "SoftEtherAdminTests" */;
+			buildPhases = (
+				0D9FED2C54C8F345B7A1EB3B /* Sources */,
+				79A4D45905684BD40D53A6E7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C6F54CD3B3536366FC24E0ED /* PBXTargetDependency */,
+			);
+			name = SoftEtherAdminTests;
+			productName = SoftEtherAdminTests;
+			productReference = BD5FEB36355BB38F98691943 /* SoftEtherAdminTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					F01C2E624E08A72BC055B46F = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					C706FA839F4C1F2316B35783 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = F01C2E624E08A72BC055B46F;
+					};
+				};
+			};
+			buildConfigurationList = F123AF3A535C094854444B99 /* Build configuration list for PBXProject "SoftEtherAdmin" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 71DC27D9F8E3B109C877BFC4;
+			productRefGroup = 113236722DEE1DC96F378B9D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F01C2E624E08A72BC055B46F /* SoftEtherAdmin */,
+				C706FA839F4C1F2316B35783 /* SoftEtherAdminTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		34E903FB6EA77173817200D0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D104D11189389958E0E9F8CD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6B366E3A6159DC0A46CE6169 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A9EA85D52FB36E5ED26BEA4 /* AppState.swift in Sources */,
+				050240E47D368810673E8176 /* Formatters.swift in Sources */,
+				5FF1CF188C41D7E07A03023A /* DomainModels.swift in Sources */,
+				31EB66E4384D6956064FAFB2 /* JSONObject.swift in Sources */,
+				98B8F4ABBA2AEBEC0387465E /* ServerProfile.swift in Sources */,
+				494F35EEE719590C206684BE /* JSONRPCClient.swift in Sources */,
+				B2B6DE1001506AC26DA32684 /* SoftEtherClient.swift in Sources */,
+				F39A9F10A53A92BEF24BDBBE /* TLSTrust.swift in Sources */,
+				CF433050FF325D81787B1F90 /* SoftEtherAdminApp.swift in Sources */,
+				5F3B4EDE968EE661E755A0B7 /* KeychainStore.swift in Sources */,
+				8D99DAF299078BEFC0F90915 /* ProfileStore.swift in Sources */,
+				4BE59176B740A4F967914196 /* Theme.swift in Sources */,
+				084A786368550B8C01027AF7 /* CreateHubView.swift in Sources */,
+				2F53F4E797DC9D4333AF32F0 /* DashboardView.swift in Sources */,
+				BC766635BE6EC03F7B1585FD /* EditServerView.swift in Sources */,
+				52BFF9BE509BD971F739C724 /* EditUserView.swift in Sources */,
+				B2D30DEBB0733C0EC44C3222 /* HubDetailView.swift in Sources */,
+				8F7C34885EF1EAEE42DF8C40 /* HubListView.swift in Sources */,
+				8E7FE681653232084178DADF /* ListenerListView.swift in Sources */,
+				60CA62668E0313A7351C5C99 /* RootView.swift in Sources */,
+				BF82096BB492E5E8C9281E07 /* SecureNATView.swift in Sources */,
+				DE801776C11DD7FC618DCD83 /* ServerListView.swift in Sources */,
+				0F91CE05DDB8F000F7A539E1 /* ServerSettingsView.swift in Sources */,
+				32C822A7D16F60016CA8CA81 /* SessionListView.swift in Sources */,
+				6C68E7A4BA3F79598F263B9B /* UserListView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0D9FED2C54C8F345B7A1EB3B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91B7ECA3162F546910148F92 /* JSONObjectTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C6F54CD3B3536366FC24E0ED /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F01C2E624E08A72BC055B46F /* SoftEtherAdmin */;
+			targetProxy = 53F511E3872C09ACE96AEB40 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		39449EDF7B151AF1BDA56BF2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		453FF012BC101FA2B9706FEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F28A85BE60487DC1BDCF015E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SoftEtherAdmin/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "SE 管理";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.softether.admin;
+				PRODUCT_NAME = SoftEtherAdmin;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A86756326B10413DEF26E20B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SoftEtherAdmin/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "SE 管理";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.softether.admin;
+				PRODUCT_NAME = SoftEtherAdmin;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A6DC6CAC4D2233A7629A1FCC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.softether.admin.tests;
+				PRODUCT_NAME = SoftEtherAdminTests;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SoftEtherAdmin.app/SoftEtherAdmin";
+			};
+			name = Debug;
+		};
+		62B2CC67EBFCE271C9916763 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.softether.admin.tests;
+				PRODUCT_NAME = SoftEtherAdminTests;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SoftEtherAdmin.app/SoftEtherAdmin";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F123AF3A535C094854444B99 /* Build configuration list for PBXProject "SoftEtherAdmin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39449EDF7B151AF1BDA56BF2 /* Debug */,
+				453FF012BC101FA2B9706FEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B40DC53217EEB3A82E023F66 /* Build configuration list for PBXNativeTarget "SoftEtherAdmin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F28A85BE60487DC1BDCF015E /* Debug */,
+				A86756326B10413DEF26E20B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAFD3E260FD20283A7C08F62 /* Build configuration list for PBXNativeTarget "SoftEtherAdminTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6DC6CAC4D2233A7629A1FCC /* Debug */,
+				62B2CC67EBFCE271C9916763 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

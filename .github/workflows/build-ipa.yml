@@ -1,0 +1,46 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project SoftEtherAdmin.xcodeproj
+
+      - name: Package unsigned IPA
+        run: bash scripts/package-ipa.sh dist
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SE-Admin-unsigned-ipa
+          path: dist/SE-Admin-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: unsigned
+          name: SE 管理（未签名 IPA）
+          body: |
+            未签名 IPA，用 Sideloadly、爱思助手、全能签或 AltStore 安装到 iPhone。
+
+            - Bundle ID: `app.softether.admin`
+            - 最低系统：iOS 16
+            - 安装后需在「设置 → 通用 → VPN 与设备管理」里信任证书
+          files: dist/SE-Admin-unsigned.ipa
+          prerelease: true
+          make_latest: true

@@ -1,0 +1,74 @@
+name: SoftEtherAdmin
+options:
+  bundleIdPrefix: app.softether
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    ENABLE_BITCODE: "NO"
+    DEVELOPMENT_TEAM: ""
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0"
+
+targets:
+  SoftEtherAdmin:
+    type: application
+    platform: iOS
+    sources:
+      - path: SoftEtherAdmin
+    info:
+      path: SoftEtherAdmin/Info.plist
+      properties:
+        CFBundleDisplayName: SE 管理
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: 需要访问局域网中的 SoftEther VPN Server，以便通过 JSON-RPC 进行管理。
+    settings:
+      base:
+        PRODUCT_NAME: SoftEtherAdmin
+        PRODUCT_BUNDLE_IDENTIFIER: app.softether.admin
+        INFOPLIST_FILE: SoftEtherAdmin/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - sdk: Security.framework
+
+  SoftEtherAdminTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.softether.admin.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SoftEtherAdmin.app/SoftEtherAdmin"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+    dependencies:
+      - target: SoftEtherAdmin
+
+schemes:
+  SoftEtherAdmin:
+    build:
+      targets:
+        SoftEtherAdmin: all
+    test:
+      targets:
+        - SoftEtherAdminTests
