@@ -26,7 +26,7 @@ struct EditServerView: View {
                     Toggle("允许自签名证书", isOn: $profile.allowInsecureTLS)
                 }
                 Section("身份") {
-                    TextField("Hub 名称（留空 = 服务器管理员）", text: $profile.hubName)
+                    TextField("Hub 名称（整机管理请留空）", text: $profile.hubName)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     HStack {

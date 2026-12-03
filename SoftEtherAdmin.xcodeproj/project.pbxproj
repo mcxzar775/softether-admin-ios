@@ -12,6 +12,7 @@
 		5FF1CF188C41D7E07A03023A /* DomainModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9ECDB96164AD32FE5BD80FF /* DomainModels.swift */; };
 		31EB66E4384D6956064FAFB2 /* JSONObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 973E97D184CA0899221B35FA /* JSONObject.swift */; };
 		98B8F4ABBA2AEBEC0387465E /* ServerProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264290A27C628E4A68BB878A /* ServerProfile.swift */; };
+		042FAC937BE27302BD215C5A /* HTTP1Client.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70F094FFC3FC3CD8122B76DB /* HTTP1Client.swift */; };
 		494F35EEE719590C206684BE /* JSONRPCClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCFB3C2F274E0C854AE6AA46 /* JSONRPCClient.swift */; };
 		B2B6DE1001506AC26DA32684 /* SoftEtherClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A7F5AEA79CDB33FF348CC3 /* SoftEtherClient.swift */; };
 		F39A9F10A53A92BEF24BDBBE /* TLSTrust.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC9B147E2BF88C2D473C9B4 /* TLSTrust.swift */; };
@@ -35,6 +36,7 @@
 		91B7ECA3162F546910148F92 /* JSONObjectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AAEA66EC01AE1171F78B891 /* JSONObjectTests.swift */; };
 		D104D11189389958E0E9F8CD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9C60EC283D2697F9F2F1222A /* Assets.xcassets */; };
 		C10B83AF69EED8BC176972D4 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 280974E04EF38EE777A7B77A /* Security.framework */; };
+		3AA1F89D398892EDE304316E /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6CCB92EA4A2B169FBE5262CA /* Network.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,6 +55,7 @@
 		C9ECDB96164AD32FE5BD80FF /* DomainModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainModels.swift; sourceTree = "<group>"; };
 		973E97D184CA0899221B35FA /* JSONObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONObject.swift; sourceTree = "<group>"; };
 		264290A27C628E4A68BB878A /* ServerProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerProfile.swift; sourceTree = "<group>"; };
+		70F094FFC3FC3CD8122B76DB /* HTTP1Client.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTP1Client.swift; sourceTree = "<group>"; };
 		CCFB3C2F274E0C854AE6AA46 /* JSONRPCClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONRPCClient.swift; sourceTree = "<group>"; };
 		37A7F5AEA79CDB33FF348CC3 /* SoftEtherClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftEtherClient.swift; sourceTree = "<group>"; };
 		CCC9B147E2BF88C2D473C9B4 /* TLSTrust.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TLSTrust.swift; sourceTree = "<group>"; };
@@ -79,6 +82,7 @@
 		996AD237BC284D463E664FFE /* SoftEtherAdmin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SoftEtherAdmin.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD5FEB36355BB38F98691943 /* SoftEtherAdminTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SoftEtherAdminTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		280974E04EF38EE777A7B77A /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		6CCB92EA4A2B169FBE5262CA /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,6 +91,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C10B83AF69EED8BC176972D4 /* Security.framework in Frameworks */,
+				3AA1F89D398892EDE304316E /* Network.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -107,6 +112,7 @@
 				D6C849779C92E025F6502698 /* Tests */,
 				113236722DEE1DC96F378B9D /* Products */,
 				280974E04EF38EE777A7B77A /* Security.framework */,
+				6CCB92EA4A2B169FBE5262CA /* Network.framework */,
 			);
 			sourceTree = "<group>";
 		};
@@ -140,6 +146,7 @@
 		B1BDAF4685435DE2BD9CC37D /* Networking */ = {
 			isa = PBXGroup;
 			children = (
+				70F094FFC3FC3CD8122B76DB /* HTTP1Client.swift */,
 				CCFB3C2F274E0C854AE6AA46 /* JSONRPCClient.swift */,
 				37A7F5AEA79CDB33FF348CC3 /* SoftEtherClient.swift */,
 				CCC9B147E2BF88C2D473C9B4 /* TLSTrust.swift */,
@@ -290,6 +297,7 @@
 				5FF1CF188C41D7E07A03023A /* DomainModels.swift in Sources */,
 				31EB66E4384D6956064FAFB2 /* JSONObject.swift in Sources */,
 				98B8F4ABBA2AEBEC0387465E /* ServerProfile.swift in Sources */,
+				042FAC937BE27302BD215C5A /* HTTP1Client.swift in Sources */,
 				494F35EEE719590C206684BE /* JSONRPCClient.swift in Sources */,
 				B2B6DE1001506AC26DA32684 /* SoftEtherClient.swift in Sources */,
 				F39A9F10A53A92BEF24BDBBE /* TLSTrust.swift in Sources */,

@@ -15,7 +15,7 @@ enum SoftEtherError: LocalizedError, Equatable {
         case .http(let code):
             return "HTTP \(code)"
         case .unauthorized:
-            return "管理员密码错误，或当前账号没有权限"
+            return "管理员密码错误，或当前账号没有权限。整机管理请把 Hub 名称留空。"
         case .rpc(_, let message):
             return message.isEmpty ? "VPN Server 返回错误" : message
         case .invalidResponse:
@@ -24,36 +24,13 @@ enum SoftEtherError: LocalizedError, Equatable {
             return message
         }
     }
-
-    static func from(urlError error: URLError, allowInsecure: Bool) -> SoftEtherError {
-        switch error.code {
-        case .serverCertificateUntrusted, .serverCertificateHasUnknownRoot,
-             .serverCertificateHasBadDate, .serverCertificateNotYetValid,
-             .secureConnectionFailed:
-            if allowInsecure {
-                return .network("TLS 握手失败。请检查地址、端口，以及服务器是否开启 HTTPS JSON-RPC。")
-            }
-            return .network("证书不受信任。SoftEther 默认使用自签名证书，请在连接配置里打开「允许自签名证书」。")
-        case .timedOut:
-            return .network("连接超时。腾讯云等安全组经常只放行 5555/1194，443 和 992 从外网会一直卡住。请改用端口 5555，并打开「允许自签名证书」。")
-        case .cannotFindHost:
-            return .network("找不到主机")
-        case .cannotConnectToHost:
-            return .network("无法连接到主机。请检查地址、端口和防火墙。")
-        case .notConnectedToInternet:
-            return .network("当前没有网络连接")
-        default:
-            return .network(error.localizedDescription)
-        }
-    }
 }
 
 final class JSONRPCClient {
     private let endpoint: URL
     private let hubName: String
     private let password: String
-    private let session: URLSession
-    private let trustDelegate: TLSTrustDelegate
+    private let transport: HTTP1Client
     private var rpcID: Int = 0
     private let lock = NSLock()
 
@@ -61,58 +38,47 @@ final class JSONRPCClient {
         self.endpoint = endpoint
         self.hubName = hubName
         self.password = password
-        self.trustDelegate = TLSTrustDelegate(allowInsecure: allowInsecureTLS)
-        let config = URLSessionConfiguration.ephemeral
-        config.timeoutIntervalForRequest = 15
-        config.timeoutIntervalForResource = 20
-        config.waitsForConnectivity = false
-        config.httpShouldUsePipelining = false
-        config.tlsMinimumSupportedProtocolVersion = .TLSv12
-        self.session = URLSession(configuration: config, delegate: trustDelegate, delegateQueue: nil)
+        self.transport = HTTP1Client(allowInsecure: allowInsecureTLS)
     }
 
     func call(_ method: String, params: [String: Any] = [:]) async throws -> JSONObject {
         let id = nextID()
-        let body: [String: Any] = [
+        let payload: [String: Any] = [
             "jsonrpc": "2.0",
             "id": id,
             "method": method,
             "params": params
         ]
-        let data = try JSONSerialization.data(withJSONObject: body, options: [])
+        let data = try JSONSerialization.data(withJSONObject: payload, options: [])
 
-        var request = URLRequest(url: endpoint)
-        request.httpMethod = "POST"
-        request.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
-        request.setValue("SoftEtherAdmin/1.0", forHTTPHeaderField: "User-Agent")
-        // Empty X-VPNADMIN-HUBNAME can break some SoftEther builds. Omit it for server-admin mode.
+        var headers: [String: String] = [
+            "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": "SoftEtherAdmin/1.1",
+            "X-VPNADMIN-PASSWORD": password
+        ]
         let hub = hubName.trimmingCharacters(in: .whitespacesAndNewlines)
         if !hub.isEmpty {
-            request.setValue(hub, forHTTPHeaderField: "X-VPNADMIN-HUBNAME")
+            headers["X-VPNADMIN-HUBNAME"] = hub
         }
-        request.setValue(password, forHTTPHeaderField: "X-VPNADMIN-PASSWORD")
-        let basic = Data("administrator:\(password)".utf8).base64EncodedString()
-        request.setValue("Basic \(basic)", forHTTPHeaderField: "Authorization")
-        request.httpBody = data
+        let basicUser = hub.isEmpty ? "administrator" : hub
+        let basic = Data("\(basicUser):\(password)".utf8).base64EncodedString()
+        headers["Authorization"] = "Basic \(basic)"
 
+        let status: Int
         let responseData: Data
-        let response: URLResponse
         do {
-            (responseData, response) = try await session.data(for: request)
-        } catch let error as URLError {
-            throw SoftEtherError.from(urlError: error, allowInsecure: trustDelegate.allowInsecure)
+            (status, responseData) = try await transport.post(url: endpoint, headers: headers, body: data)
+        } catch let error as SoftEtherError {
+            throw error
         } catch {
             throw SoftEtherError.network(error.localizedDescription)
         }
 
-        guard let http = response as? HTTPURLResponse else {
-            throw SoftEtherError.invalidResponse
-        }
-        if http.statusCode == 401 || http.statusCode == 403 {
+        if status == 401 || status == 403 {
             throw SoftEtherError.unauthorized
         }
-        guard (200...299).contains(http.statusCode) else {
-            throw SoftEtherError.http(http.statusCode)
+        guard (200...299).contains(status) else {
+            throw SoftEtherError.http(status)
         }
 
         guard let object = try JSONSerialization.jsonObject(with: responseData) as? [String: Any] else {

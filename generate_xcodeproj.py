@@ -57,6 +57,8 @@ def main() -> None:
     assets_build = uid("build.assets")
     security_ref = uid("ref.security")
     security_build = uid("build.security")
+    network_ref = uid("ref.network")
+    network_build = uid("build.network")
     container_proxy = uid("proxy.tests")
     target_dep = uid("dep.tests")
 
@@ -93,6 +95,10 @@ def main() -> None:
             f"\t\t{security_ref} /* Security.framework */ = "
             "{isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };"
         )
+        lines.append(
+            f"\t\t{network_ref} /* Network.framework */ = "
+            "{isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };"
+        )
         return "\n".join(lines)
 
     def buildfile_entries() -> str:
@@ -109,6 +115,10 @@ def main() -> None:
         lines.append(
             f"\t\t{security_build} /* Security.framework in Frameworks */ = "
             f"{{isa = PBXBuildFile; fileRef = {security_ref} /* Security.framework */; }};"
+        )
+        lines.append(
+            f"\t\t{network_build} /* Network.framework in Frameworks */ = "
+            f"{{isa = PBXBuildFile; fileRef = {network_ref} /* Network.framework */; }};"
         )
         return "\n".join(lines)
 
@@ -186,6 +196,7 @@ def main() -> None:
 			buildActionMask = 2147483647;
 			files = (
 				{security_build} /* Security.framework in Frameworks */,
+				{network_build} /* Network.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
@@ -206,6 +217,7 @@ def main() -> None:
 				{test_group} /* Tests */,
 				{products_group} /* Products */,
 				{security_ref} /* Security.framework */,
+				{network_ref} /* Network.framework */,
 			);
 			sourceTree = "<group>";
 		}};
